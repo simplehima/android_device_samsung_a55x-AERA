@@ -22,7 +22,7 @@ DeathUI 9 port with the Thanatos 6.1.177 kernel.
 | A/B slot handling (AIDL boot control, started by init) | Works |
 | Haptics (Samsung AIDL vibrator HAL) | Works |
 | Wi-Fi (Samsung SLSI WLBT, `scsc_wlan`) | Driver loads, `wlan0` up, scan sees networks. Association not tested |
-| `/data` decryption (FBE) | Under investigation on this build |
+| `/data` decryption (FBE) | Works (tested without a lock screen; PIN and pattern not tested yet) |
 | Backup, restore, wipe, flash | Opens; not tested end to end |
 | ADB | Works; MTP, sideload, fastbootd not tested |
 | Mobile data | Not ported |
@@ -86,4 +86,20 @@ with. A license for the files written for this tree has not been chosen yet.
 
 ## Maintainer
 
-Maintained by H-Death (`AERA_MAINTAINER` in `aera_a55x.mk`).
+Maintained by [simplehima](https://github.com/simplehima) (GitHub). The device tree sets
+`AERA_MAINTAINER := H-Death` in `aera_a55x.mk`, which is the name shown in the recovery.
+
+## Support
+
+- Bug reports and questions: open an issue in this repository. Include the device (SM-A556E),
+  the AERA version and channel (R1.0 Beta, unofficial), what you did, what you expected, and
+  `/tmp/recovery.log` plus `adb logcat -d`. Remove passwords and tokens first.
+- AERA project community (Telegram): https://t.me/aera_recovery_project, use the Device Requests topic.
+- This is an unofficial community port. It is not an official AERA device and does not imply
+  support from the AERA project.
+
+## Releases
+
+Pre-built images are on the Releases page of this repository. They are for `SM-A556E` /
+`SM-A556B` only. A bad `vendor_boot` image bootloops until it is restored with Odin, so keep
+your stock `vendor_boot` ready and flash with the phone in your hands.
