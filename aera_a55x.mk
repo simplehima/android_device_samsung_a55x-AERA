@@ -14,5 +14,5 @@ AERA_FORCE_PREBUILT_KERNEL := 1
 AERA_NO_RELOAD_AFTER_DECRYPTION := 1
 AERA_NO_TREBLE_COMPATIBILITY_CHECK := 1
 AERA_USE_LZ4_COMPRESSION := 1
-# First build is UI only: no Wi-Fi, mobile data or root manager yet.
-AERA_ENABLE_WLAN := 0
+# Wi-Fi is on (Samsung SLSI scsc_wlan, loaded at runtime by hdeath-wlan-up.sh). Mobile data and root manager are still off.
+AERA_ENABLE_WLAN := 1

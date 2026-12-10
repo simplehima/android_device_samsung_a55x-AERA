@@ -1,8 +1,9 @@
 import /init.recovery.samsung.rc
 import /init.recovery.teegris.rc
+import /init.recovery.wifi.rc
 
 on init
-    #tart watchdogd
+    start watchdogd
     write /proc/sys/kernel/hung_task_timeout_secs 0
     # Props
     setprop service.adb.root 1
@@ -10,6 +11,7 @@ on init
 
 on boot
     start health-hal-2-1
+    start sec-vibrator-aidl
 
 on post-fs-data
     mkdir /data/vendor/gatekeeper 0770 root root
@@ -36,3 +38,13 @@ service vendor.boot-default /system/bin/hw/android.hardware.boot-service.exynos_
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
     seclabel u:r:recovery:s0
 
+# Samsung AIDL vibrator HAL (from the OrangeFox a55x tree); gives AERA haptics through IVibrator/default
+service sec-vibrator-aidl /vendor/bin/hw/vendor.samsung.hardware.vibrator-service
+    interface aidl android.hardware.vibrator.IVibrator/default
+    interface aidl android.hardware.vibrator.IVibratorManager/default
+    class hal
+    user system
+    group system input
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
+    disabled
+    seclabel u:r:recovery:s0

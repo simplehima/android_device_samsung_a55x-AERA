@@ -19,13 +19,14 @@ DeathUI 9 port with the Thanatos 6.1.177 kernel.
 | Boot into AERA from `vendor_boot` | Works |
 | Display (DRM), software rendering | Works |
 | Touch and navigation | Works |
-| A/B slot handling (AIDL boot control) | Works when the boot HAL service is running; see below |
-| Storage, `/data` decryption (FBE) | Decrypts via the Samsung TEE shim; not fully tested |
+| A/B slot handling (AIDL boot control, started by init) | Works |
+| Haptics (Samsung AIDL vibrator HAL) | Works |
+| Wi-Fi (Samsung SLSI WLBT, `scsc_wlan`) | Driver loads, `wlan0` up, scan sees networks. Association not tested |
+| `/data` decryption (FBE) | Under investigation on this build |
 | Backup, restore, wipe, flash | Opens; not tested end to end |
-| ADB, MTP, fastbootd | ADB works; others not tested |
-| Wi-Fi | Not ported |
+| ADB | Works; MTP, sideload, fastbootd not tested |
 | Mobile data | Not ported |
-| GPU rendering | Not ported (the Adreno path does not apply to this SoC) |
+| GPU rendering | Not ported (the GPU is Samsung Xclipse, not Adreno) |
 | Root manager | Disabled |
 
 ### Boot control service

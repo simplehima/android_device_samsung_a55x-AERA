@@ -11,6 +11,11 @@ system_dlkm                                             /system_dlkm           e
 system                                                  /system                f2fs    ro                                                                                              slotselect,wait,logical,first_stage_mount,avb=vbmeta_system,avb_keys=/avb
 system_dlkm                                             /system_dlkm           f2fs    ro                                                                                              slotselect,wait,logical,first_stage_mount
 
+system_ext                                              /system_ext            f2fs    ro
+product                                                 /product               ext4    ro
+product                                                 /product               f2fs    ro
+odm                                                     /odm                   ext4    ro
+odm                                                     /odm                   f2fs    ro
 system                                                  /system                erofs   ro                                                                                              slotselect,wait,logical,first_stage_mount,avb=vbmeta_system,avb_keys=/avb
 product                                                 /product               erofs   ro                                                                                              slotselect,wait,logical,first_stage_mount,avb
 vendor                                                  /vendor                erofs   ro                                                                                              slotselect,wait,logical,first_stage_mount,avb=vbmeta_system,avb_keys=/avb
@@ -20,7 +25,8 @@ system_dlkm                                             /system_dlkm           e
 
 # Data partition
 /dev/block/by-name/metadata                             /metadata              f2fs    noatime,nosuid,nodev,discard,sync,fsync_mode=strict,data_flush	wait,formattable,first_stage_mount,check
-/dev/block/by-name/userdata                             /data                  f2fs    noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt  latemount,wait,check,quota,checkpoint=fs,,reservedsize=128M,fscompress,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,ddp
+/dev/block/by-name/userdata                             /data                  f2fs    noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt  latemount,wait,check,quota,formattable,checkpoint=fs,reservedsize=128M,fscompress,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,ddp
 
 # Misc
 /dev/block/by-name/misc                                 /misc                  emmc    defaults		defaults,first_stage_mount
+/dev/block/by-name/slotinfo                             /slotinfo              emmc    defaults

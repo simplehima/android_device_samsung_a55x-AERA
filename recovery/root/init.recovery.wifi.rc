@@ -1,0 +1,25 @@
+# Wi-Fi for AERA on the Galaxy A55: Samsung SLSI WLBT (scsc_wlan), driven through nl80211 by wpa_supplicant.
+# AERA sets sys.aera.wlan.up=1 when the user enables Wi-Fi (never before decrypt) and then waits up to 20 s
+# for init.svc.wpa_supplicant=running, so the driver bring-up has to be quick and idempotent.
+
+on property:sys.aera.wlan.up=1
+    mkdir /tmp/recovery 0777 root root
+    mkdir /tmp/recovery/sockets 0777 root root
+    start hdeath-wlan-up
+
+on property:wifi.driver.ready=true && property:sys.aera.wlan.up=1
+    setprop sys.aera.wlan.up 0
+    mkdir /tmp/recovery 0777 root root
+    mkdir /tmp/recovery/sockets 0777 root root
+    start wpa_supplicant
+
+service hdeath-wlan-up /system/bin/sh /system/bin/hdeath-wlan-up.sh
+    disabled
+    oneshot
+    user root
+    group root
+    seclabel u:r:recovery:s0
+
+service wpa_supplicant /system/bin/wpa_supplicant -Dnl80211 -iwlan0 -dd -O/tmp/recovery/sockets -c/vendor/etc/wifi/wpa_supplicant.conf
+    disabled
+    seclabel u:r:recovery:s0

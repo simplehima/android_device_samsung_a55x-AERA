@@ -10,3 +10,6 @@ prebuilt/dtb.img
 # Third-party script (Lyinceer, license unknown), not redistributed here;
 # the tree runs without it only if init does not call it.
 recovery/root/system/bin/nuker.sh
+# Samsung vibrator HAL (same firmware; also in the OrangeFox a55x tree). Gives haptics.
+recovery/root/vendor/bin/hw/vendor.samsung.hardware.vibrator-service
+recovery/root/vendor/lib64/vendor.samsung.hardware.vibrator-V5-ndk.so
