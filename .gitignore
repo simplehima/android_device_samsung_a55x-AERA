@@ -1,0 +1,6 @@
+out/
+*.img
+*.tar
+*.zip
+*.log
+!prebuilt/dtb.img

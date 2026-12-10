@@ -1,0 +1,12 @@
+# Binaries taken from Samsung stock firmware A556EXXSABYI4 (SM-A556E).
+# They are NOT included here. Extract them from your own matching firmware
+# (vendor / system partitions) and place them at the paths below.
+recovery/root/vendor/bin/hw/android.hardware.gatekeeper-service
+recovery/root/vendor/bin/hw/android.hardware.security.keymint-service
+recovery/root/vendor/lib64/hw/gatekeeper.s5e8845.so
+recovery/root/system/bin/hw/android.hardware.boot-service.exynos_recovery
+# Device tree blob from the stock vendor_boot of the same firmware:
+prebuilt/dtb.img
+# Third-party script (Lyinceer, license unknown), not redistributed here;
+# the tree runs without it only if init does not call it.
+recovery/root/system/bin/nuker.sh

@@ -1,0 +1,88 @@
+# AERA Recovery device tree for Samsung Galaxy A55 5G
+
+Device: Samsung Galaxy A55 5G (`SM-A556E`), codename `a55x`
+Platform: Samsung Exynos 1480 (`s5e8845`)
+Layout: A/B, dynamic partitions (`super`), recovery in `vendor_boot` (header v4, 64 MiB)
+Display: 1080x2340 punch-hole panel
+Based on: AERA Recovery Project `aera-16.0`
+
+This is an unofficial community port. It is not an official AERA device and
+does not imply official support from the AERA project.
+
+## Status
+
+**Work in progress.** It boots and the whole UI can be navigated. Tested on one device only: `SM-A556E`, bootloader `A556EXXSABYI4`, running a
+DeathUI 9 port with the Thanatos 6.1.177 kernel.
+
+| Area | State |
+|---|---|
+| Boot into AERA from `vendor_boot` | Works |
+| Display (DRM), software rendering | Works |
+| Touch and navigation | Works |
+| A/B slot handling (AIDL boot control) | Works when the boot HAL service is running; see below |
+| Storage, `/data` decryption (FBE) | Decrypts via the Samsung TEE shim; not fully tested |
+| Backup, restore, wipe, flash | Opens; not tested end to end |
+| ADB, MTP, fastbootd | ADB works; others not tested |
+| Wi-Fi | Not ported |
+| Mobile data | Not ported |
+| GPU rendering | Not ported (the Adreno path does not apply to this SoC) |
+| Root manager | Disabled |
+
+### Boot control service
+
+AERA R1.0 stays on its splash screen until `android.hardware.boot.IBootControl/default`
+exists. Nothing in the stock recovery ramdisk starts it, so this tree defines the
+service `vendor.boot-default` in `init.recovery.s5e8845.rc`. Starting that binary
+by hand on a running recovery released the splash. The init-started version has
+not been boot-tested on its own yet.
+
+### Known size limit
+
+The recovery image has to fit 64 MiB together with Samsung's platform and dlkm
+ramdisks, which together take about 17 MiB. All three ramdisk fragments must use
+the same compression (lz4 legacy); mixing in gzip or zstd made the kernel fail
+to unpack the recovery ramdisk and the device bootlooped. To fit, the recovery
+ramdisk leaves out a number of non-essential tools (for example 7za, lpdump,
+lpmake, mkfs.erofs and magiskboot) and the CJK font.
+
+## Build
+
+```sh
+source build/envsetup.sh
+lunch twrp_a55x-bp2a-eng
+mka adbd vendorbootimage
+```
+
+The raw recovery fragment is in `out/target/product/a55x/`. Repacking it into
+`vendor_boot` with the stock Samsung platform and dlkm fragments, and the AVB
+footer, is not automated by this tree. Keep the stock vendor ramdisks in the
+original order: platform, dlkm, recovery.
+
+## Flashing
+
+Samsung's bootloader has no fastboot mode. Flash `vendor_boot` with Odin (AP slot,
+tar containing `vendor_boot.img`) or write it from a rooted system or from a
+recovery. Keep a known-good `vendor_boot` image ready: a bad image bootloops until
+it is restored with Odin.
+
+## Proprietary files (not included)
+
+The recovery needs binaries from the stock firmware `A556EXXSABYI4` that this
+repository does not ship. `proprietary-files.txt` lists them with their target
+paths. Extract them from your own matching firmware before building. Without
+them the build or the TEE and decryption services will be missing.
+
+`nuker.sh` is a third-party script (copyright Lyinceer, license unknown) and is
+also left out. `BoardConfig.mk` keeps the LineageOS / Apache-2.0 header it started
+with. A license for the files written for this tree has not been chosen yet.
+
+## Credits
+
+- AERA Recovery Project and its developers, for the recovery and the `aera-16.0` sources.
+- TWRP, OrangeFox, LVGL and the Android Open Source Project, which AERA builds on.
+- Samsung Open Source Release Center, for the vendor and kernel sources.
+- The original TWRP device tree for the A55 that this tree grew out of.
+
+## Maintainer
+
+Maintained by H-Death (`AERA_MAINTAINER` in `aera_a55x.mk`).

@@ -1,0 +1,38 @@
+import /init.recovery.samsung.rc
+import /init.recovery.teegris.rc
+
+on init
+    #tart watchdogd
+    write /proc/sys/kernel/hung_task_timeout_secs 0
+    # Props
+    setprop service.adb.root 1
+    start vendor.boot-default
+
+on boot
+    start health-hal-2-1
+
+on post-fs-data
+    mkdir /data/vendor/gatekeeper 0770 root root
+
+# Set watchdog timer to 30 seconds and fed it every 10 seconds to get a 20 second margin
+service watchdogd /system/bin/watchdogd 10 20
+    class core
+    oneshot
+    seclabel u:r:watchdogd:s0
+
+service health /vendor/bin/hw/vendor.samsung.hardware.health-service
+    class hal
+    user root
+    group root
+    capabilities WAKE_ALARM BLOCK_SUSPEND
+    file /dev/kmsg w
+    seclabel u:r:recovery:s0
+
+# AIDL boot control HAL: AERA R1.0 blocks on the splash until android.hardware.boot.IBootControl/default exists
+service vendor.boot-default /system/bin/hw/android.hardware.boot-service.exynos_recovery
+    class hal
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
+    seclabel u:r:recovery:s0
+

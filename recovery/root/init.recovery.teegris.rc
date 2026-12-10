@@ -1,0 +1,37 @@
+on init
+    # fscrypt keyring must exist before TWRP is forked so it inherits the session keyring
+    install_keyring
+
+on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
+    install_keyring
+
+on fs
+    wait /dev/block/by-name/efs
+    mount ext4 /dev/block/by-name/efs /mnt/vendor/efs nosuid nodev noatime noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic
+    wait /dev/block/by-name/sec_efs
+    mount ext4 /dev/block/by-name/sec_efs /efs nosuid nodev noatime noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic
+    mkdir /dev/socket/iwt 0770 system system
+    mkdir /dev/socket/iwt/ca 0770 system system
+
+on property:hwservicemanager.ready=true
+    start hdeath_tee
+
+service hdeath_tee /system/bin/busybox sh /system/bin/hdeath-tee.sh
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+# Weaver: vendor hermesd serves AIDL IWeaver; the shim re-exports it as HIDL weaver@1.0 for TWRP
+service hdeath_hermes /system/bin/busybox unshare -m /system/bin/busybox sh /system/bin/hdeath-ns.sh /vendor/bin/hermesd /tmp/hgk
+    user root
+    group root
+    socket hermes_secnvm stream 660 root root
+    disabled
+    seclabel u:r:recovery:s0
+
+service hdeath_weaver /system/bin/hdeath-weaver-shim
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
