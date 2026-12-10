@@ -87,7 +87,7 @@ with. A license for the files written for this tree has not been chosen yet.
 ## Maintainer
 
 Maintained by [simplehima](https://github.com/simplehima) (GitHub). The device tree sets
-`AERA_MAINTAINER := H-Death` in `aera_a55x.mk`, which is the name shown in the recovery.
+`AERA_MAINTAINER := simplehima` in `aera_a55x.mk`, which is the name AERA shows in the recovery (from the next build on; alpha8 still shows the old name).
 
 ## Support
 

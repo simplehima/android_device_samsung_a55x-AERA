@@ -1,5 +1,5 @@
 # AERA public configuration for the A55. Screen is 1080x2340 with a punch-hole camera.
-AERA_MAINTAINER := H-Death
+AERA_MAINTAINER := simplehima
 AERA_SCREEN_H := 2340
 AERA_STATUS_H := 92
 AERA_HIDE_NOTCH := 1
