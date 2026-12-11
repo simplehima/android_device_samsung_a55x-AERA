@@ -1,5 +1,8 @@
 # AERA Recovery device tree for Samsung Galaxy A55 5G
 
+<p align="center"><img src="docs/screenshots/hero.jpg" alt="AERA Recovery on the Galaxy A55" width="100%"></p>
+
+
 Device: Samsung Galaxy A55 5G (`SM-A556E`), codename `a55x`
 Platform: Samsung Exynos 1480 (`s5e8845`)
 Layout: A/B, dynamic partitions (`super`), recovery in `vendor_boot` (header v4, 64 MiB)
@@ -88,6 +91,17 @@ with. A license for the files written for this tree has not been chosen yet.
 - TWRP, OrangeFox, LVGL and the Android Open Source Project, which AERA builds on.
 - Samsung Open Source Release Center, for the vendor and kernel sources.
 - The original TWRP device tree for the A55 that this tree grew out of.
+
+## Gallery
+
+All screenshots are from a real SM-A556E running alpha9. Network names are blacked out.
+
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/home.png" width="240"><br><sub><b>Home</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/backup.png" width="240"><br><sub><b>Backup</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/wipe.png" width="240"><br><sub><b>Wipe</b></sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/menu.png" width="240"><br><sub><b>Menu</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/mounts.png" width="240"><br><sub><b>Mounts</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/files.png" width="240"><br><sub><b>Files</b></sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/terminal.png" width="240"><br><sub><b>Terminal</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/reboot.png" width="240"><br><sub><b>Reboot</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/wifi.png" width="240"><br><sub><b>Wi-Fi (network names hidden)</b></sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/wifi-off.png" width="240"><br><sub><b>Wi-Fi off</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/quick-settings.png" width="240"><br><sub><b>Quick settings: flashlight, PC connection</b></sub></td><td align="center" width="33%"><img src="docs/screenshots/doom.png" width="240"><br><sub><b>AERA Doom</b></sub></td></tr>
+</table>
 
 ## Maintainer
 
