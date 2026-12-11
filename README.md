@@ -21,9 +21,14 @@ DeathUI 9 port with the Thanatos 6.1.177 kernel.
 | Touch and navigation | Works |
 | A/B slot handling (AIDL boot control, started by init) | Works |
 | Haptics (Samsung AIDL vibrator HAL) | Works |
+| Flashlight | Works with alpha9 (`/sys/class/leds/flashlight` is created in `init.recovery.s5e8845.rc`) |
+| PC connection toggle | Not working yet, being investigated |
+| Update check | Uses the official AERA catalog, which has no `a55x` entry: it reports no update channel. Not wired to GitHub yet |
 | Wi-Fi (Samsung SLSI WLBT, `scsc_wlan`) | Driver loads, `wlan0` up, scan sees networks. Association not tested |
 | `/data` decryption (FBE) | Works (tested without a lock screen; PIN and pattern not tested yet) |
-| Backup, restore, wipe, flash | Opens; not tested end to end |
+| Backup (boot) | Works |
+| Wipe cache | Works with alpha9 (needs the `/cache` fix in `hdeath-ns.sh`) |
+| Restore, Format Data, flash | Not tested |
 | ADB | Works; MTP, sideload, fastbootd not tested |
 | Mobile data | Not ported |
 | GPU rendering | Not ported (the GPU is Samsung Xclipse, not Adreno) |

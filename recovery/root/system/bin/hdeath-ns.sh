@@ -10,4 +10,6 @@ H=/system/hdeath
 $B mount --bind $H/a17/linker64 /system/bin/linker64
 $B mount --bind /tmp/vndr /vendor
 export LD_LIBRARY_PATH=$H/a17:$H/v34:/vendor/lib64:/system/lib64
+# do not keep /cache mounted in this private namespace: it blocks "Wipe cache" (mke2fs: in use)
+$B umount -l /cache 2>/dev/null
 exec "$@"

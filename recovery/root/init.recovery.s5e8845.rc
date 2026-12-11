@@ -10,6 +10,11 @@ on init
     start vendor.boot-default
 
 on boot
+    # AERA looks for /sys/class/leds/flashlight; the A55 flash is rear_flash
+    mount tmpfs tmpfs /sys/class/leds mode=0755
+    mkdir /sys/class/leds/flashlight 0755 root root
+    write /sys/class/leds/flashlight/max_brightness "1"
+    symlink /sys/devices/virtual/camera/flash/rear_flash /sys/class/leds/flashlight/brightness
     start health-hal-2-1
     start sec-vibrator-aidl
 
