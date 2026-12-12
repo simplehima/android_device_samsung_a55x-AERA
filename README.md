@@ -32,9 +32,9 @@ DeathUI 9 port with the Thanatos 6.1.177 kernel.
 | Backup (boot) | Works |
 | Wipe cache | Works (alpha9; needs the `/cache` fix in `hdeath-ns.sh`) |
 | Restore, Format Data, flash | Not tested |
-| ADB | Works; MTP, sideload, fastbootd not tested |
+| ADB | Works; MTP and sideload not tested |
 | Audio | The sound card and DSP come up (alpha10: `hdeath-tee.sh` binds the vendor firmware into `/vendor/firmware`). **No sound yet**: playback stalls on the DSP side and AERA only ships the silent bridge |
-| Reboot menu: Download | Added in alpha11 (`patches/aera-reboot-download.patch`, applies to the AERA source); not tested yet |
+| Reboot menu: Download, Fastbootd | Work (alpha11). Download opens Samsung Download mode (`patches/aera-reboot-download.patch`, applies to the AERA source). Fastbootd opens userspace fastboot |
 | Mobile data | Not ported |
 | GPU rendering | Not ported (the GPU is Samsung Xclipse, not Adreno) |
 | Root manager | Disabled |
