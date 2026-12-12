@@ -33,6 +33,8 @@ DeathUI 9 port with the Thanatos 6.1.177 kernel.
 | Wipe cache | Works (alpha9; needs the `/cache` fix in `hdeath-ns.sh`) |
 | Restore, Format Data, flash | Not tested |
 | ADB | Works; MTP, sideload, fastbootd not tested |
+| Audio | The sound card and DSP come up (alpha10: `hdeath-tee.sh` binds the vendor firmware into `/vendor/firmware`). **No sound yet**: playback stalls on the DSP side and AERA only ships the silent bridge |
+| Reboot menu: Download | Added in alpha11 (`patches/aera-reboot-download.patch`, applies to the AERA source); not tested yet |
 | Mobile data | Not ported |
 | GPU rendering | Not ported (the GPU is Samsung Xclipse, not Adreno) |
 | Root manager | Disabled |
@@ -69,8 +71,9 @@ original order: platform, dlkm, recovery.
 
 ## Flashing
 
-Samsung's bootloader has no fastboot mode. Flash `vendor_boot` with Odin (AP slot,
-tar containing `vendor_boot.img`) or write it from a rooted system or from a
+Samsung's bootloader has no hardware fastboot mode. Flash `vendor_boot` with Odin (AP slot,
+tar containing `vendor_boot.img`), with `fastboot flash vendor_boot_a` from userspace fastbootd
+(`adb reboot fastboot`; worked on a running recovery), or write it from a rooted system or from a
 recovery. Keep a known-good `vendor_boot` image ready: a bad image bootloops until
 it is restored with Odin.
 
@@ -106,7 +109,7 @@ All screenshots are from a real SM-A556E running alpha9. Network names are black
 ## Maintainer
 
 Maintained by [simplehima](https://github.com/simplehima) (GitHub). The device tree sets
-`AERA_MAINTAINER := simplehima` in `aera_a55x.mk`, which is the name AERA shows in the recovery (from the next build on; alpha8 still shows the old name).
+`AERA_MAINTAINER := simplehima` in `aera_a55x.mk`, which is the name AERA shows in the recovery (alpha11 and later; alpha8 to alpha10 still show the old name).
 
 ## Support
 

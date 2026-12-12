@@ -18,6 +18,8 @@ while [ ! -e /dev/block/mapper/vendor$SLOT ] && [ $i -lt 60 ]; do $B sleep 1; i=
 if [ ! -e /dev/block/mapper/vendor$SLOT ]; then echo "no vendor$SLOT mapper"; sp crypto.ready 1; exit 0; fi
 $B mkdir -p /tmp/vndr /dev/socket/iwt/ca /data/vendor/tee
 $B mount -o ro /dev/block/mapper/vendor$SLOT /tmp/vndr || { echo "vendor mount failed"; sp crypto.ready 1; exit 0; }
+# expose the real vendor firmware to the kernel (/vendor/firmware): the audio DSP (abox/calliope) and the speaker amps load from there, without it there is no sound card
+$B mount --bind /tmp/vndr/firmware /vendor/firmware 2>/dev/null
 $B chmod 770 /dev/socket/iwt /dev/socket/iwt/ca
 # KeyMint keys are bound to the real ROM's OS version and patch levels: copy them from the phone
 $B mkdir -p /tmp/sysr
